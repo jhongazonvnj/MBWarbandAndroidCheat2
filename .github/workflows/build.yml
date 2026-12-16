@@ -16,7 +16,8 @@ jobs:
       - name: Extract project
         run: |
           unzip -o WarbandCheatOverlay.zip -d extracted
-          cp -r extracted/WarbandCheatOverlay/. .
+          rm -rf extracted/.github
+          cp -r extracted/. .
 
       - uses: actions/setup-java@v4
         with:
@@ -34,4 +35,3 @@ jobs:
         with:
           name: WarbandCheats
           path: app/build/outputs/apk/debug/app-debug.apk
-
